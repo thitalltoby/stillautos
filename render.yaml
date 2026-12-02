@@ -1,0 +1,20 @@
+# Render Blueprint for Still Autos.
+# The site is static: Render serves site/ as-is. No build, no server.
+services:
+  - type: web
+    name: still-autos
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./site
+    pullRequestPreviewsEnabled: false
+    headers:
+      # Fonts and photos rarely change: cache for a week.
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=604800, immutable
+      - path: /img/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

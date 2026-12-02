@@ -1,0 +1,6 @@
+{
+  "name": "still-autos",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test.mjs", "bundle": "node bundle.mjs" }
+}
